@@ -1,5 +1,10 @@
 {:paths ["bb" "src" "resources"]
- :tasks {new-day {:doc "Generates stub for day. Usage: bb new-day --year 22 --day 02"
+ :bbin/bin {aoc-bb {:main-opts ["-m" "new-day"]}}
+ :tasks {new-day {:doc "Generates stub for day. Usage: bb new-day --year 26 --day 02 --part 1"
                   :requires ([babashka.fs :as fs]
                              [clojure.string :as str])
-                  :task (exec 'new-day/new-day)}}}
+                  :task (exec 'new-day/new-day)}
+         part2   {:doc "Generates stub for part 2. Usage: bb part2 --year 26 --day 01"
+                  :requires ([babashka.fs :as fs]
+                             [clojure.string :as str])
+                  :task (exec 'new-day/part2)}}}
